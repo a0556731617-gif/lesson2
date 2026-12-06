@@ -52,8 +52,7 @@ function progressBar(value, max, color) {
 function plantCard(p) {
     return `
         <div style="border:2px solid #ccc; border-radius:15px; padding:20px; margin:20px auto; width:300px">
-            <h1>${p.emoji}</h1>
-            <h2>${p.name}</h2>
+<h1>${p.height < 30 ? "🌱" : p.height < 70 ? "🌿" : p.emoji}</h1>            <h2>${p.name}</h2>
 
             <p>📏 ${p.height} / ${p.goal} ס"מ</p>
             ${progressBar(p.height, p.goal, "green")}
@@ -82,10 +81,10 @@ function render() {
 }
 
 function startGame() {
-  plant = createPlant(Math.floor(Math.random() * 3) + 1);
-  log = "הצמח נזרע! בחרי איך לטפל בו";
-  day = 1;
-  render();
+    plant = createPlant(Math.floor(Math.random() * 3) + 1);
+    log = "הצמח נזרע! בחרי איך לטפל בו";
+    day = 1;
+    render();
 }
 
 
