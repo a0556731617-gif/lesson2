@@ -65,9 +65,20 @@ function plantCard(p) {
 }
 
 function render() {
-  document.body.innerHTML = `<div style="text-align:center;font-family:Arial">
-    ${plantCard(plant)}
-  </div>`;
+    const title = `יום ${day}`;
+
+    const controls = `
+        <button onclick="nextDay(water)">💧 השקיה</button>
+        <button onclick="nextDay(sun)">☀️ שמש</button>
+        <button onclick="nextDay(fertilize)">🧪 דשן (${plant.fertilizer})</button>
+    `;
+
+    document.body.innerHTML = `<div style="text-align:center;font-family:Arial">
+        <h2>${title}</h2>
+        ${plantCard(plant)}
+        <p style="min-height:50px">${log}</p>
+        <div>${controls}</div>
+    </div>`;
 }
 
 function startGame() {
@@ -77,7 +88,6 @@ function startGame() {
   render();
 }
 
-startGame();
 
 const roll = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
@@ -137,3 +147,43 @@ function caterpillars(p) {
 
     return `🐛 זחלים אכלו מהעלים של ${p.name}: ירדו ${damage} נקודות בריאות`;
 }
+
+function nextDay(careAction) {
+    // אם המשחק הסתיים, לא ממשיכים
+    if (plant.height >= plant.goal || plant.health <= 0) {
+        return;
+    }
+
+    // ביצוע הטיפול שנבחר
+    log = careAction(plant);
+
+    // אם הצמח עדיין לא הגיע לגובה 100
+    if (plant.height < plant.goal) {
+
+        // בחירת בעיה אקראית
+        const problem = Math.random() < 0.7 ? caterpillars : heatWave;
+
+        // ביצוע הבעיה והוספת ההודעה
+        log = log + "<br>" + problem(plant);
+    }
+
+    // מעבר ליום הבא
+    day++;
+
+    // הצגת המסך מחדש
+    render();
+}
+
+function getResult() {
+    if (plant.height >= plant.goal) {
+        return "grown";
+    }
+
+    if (plant.health <= 0) {
+        return "wilted";
+    }
+
+    return null;
+}
+
+startGame();
